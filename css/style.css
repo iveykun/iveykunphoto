@@ -79,10 +79,10 @@ a { color: inherit; }
   position: absolute; inset: 0;
   background-size: cover; background-position: center;
   opacity: 0;
-  transition: opacity 1.2s ease, transform 1.2s ease;
+  transition: opacity 1.2s ease;
 }
-.hero-slide.active { opacity: 1; animation: heroZoom 6s linear forwards; }
-@keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.12); } }
+.hero-slide.active { opacity: 1; }
+@keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.14); } }
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: 1;
   background: linear-gradient(180deg, rgba(12,12,14,.6) 0%, rgba(12,12,14,.48) 45%, rgba(12,12,14,.94) 100%);

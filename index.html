@@ -73,12 +73,6 @@
           <img draggable="false" src="images/gallery/ed07_t.jpg" width="900" height="600" loading="lazy" alt="Cosplay photography by Kevin Yu" />
         </figure>
         <figure>
-          <img draggable="false" src="images/gallery/ed08_t.jpg" width="900" height="600" loading="lazy" alt="Cosplay photography by Kevin Yu" />
-        </figure>
-        <figure>
-          <img draggable="false" src="images/gallery/ed09_t.jpg" width="900" height="600" loading="lazy" alt="Cosplay photography by Kevin Yu" />
-        </figure>
-        <figure>
           <img draggable="false" src="images/gallery/ed10_t.jpg" width="900" height="600" loading="lazy" alt="Cosplay photography by Kevin Yu" />
         </figure>
         <figure>
@@ -139,9 +133,6 @@
           <img draggable="false" src="images/gallery/ed29_t.jpg" width="900" height="600" loading="lazy" alt="Cosplay photography by Kevin Yu" />
         </figure>
         <figure>
-          <img draggable="false" src="images/gallery/ed30_t.jpg" width="900" height="600" loading="lazy" alt="Cosplay photography by Kevin Yu" />
-        </figure>
-        <figure>
           <img draggable="false" src="images/gallery/ed31_t.jpg" width="900" height="600" loading="lazy" alt="Cosplay photography by Kevin Yu" />
         </figure>
         <figure>
@@ -176,9 +167,6 @@
         </figure>
         <figure>
           <img draggable="false" src="images/gallery/ed42_t.jpg" width="900" height="600" loading="lazy" alt="Cosplay photography by Kevin Yu" />
-        </figure>
-        <figure>
-          <img draggable="false" src="images/gallery/ed43_t.jpg" width="900" height="600" loading="lazy" alt="Cosplay photography by Kevin Yu" />
         </figure>
         <figure>
           <img draggable="false" src="images/gallery/ed44_t.jpg" width="600" height="900" loading="lazy" alt="Cosplay photography by Kevin Yu" />
@@ -239,13 +227,20 @@
         var s = slides[(i + slides.length) % slides.length];
         if (s && !s.style.backgroundImage) s.style.backgroundImage = 'url("' + s.getAttribute("data-src") + '")';
       }
-      load(0); load(1);
+      // Zoom is driven per-slide (not via .active) so a slide keeps zooming while it fades out
+      function zoom(i) {
+        var s = slides[(i + slides.length) % slides.length];
+        if (!s) return;
+        s.style.animation = "none"; void s.offsetWidth;
+        s.style.animation = "heroZoom 6s linear forwards";
+      }
+      load(0); load(1); zoom(0);
       var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduce || slides.length < 2) return;
       setInterval(function () {
         slides[cur].classList.remove("active");
         cur = (cur + 1) % slides.length;
-        load(cur); load(cur + 1);
+        load(cur); load(cur + 1); zoom(cur);
         slides[cur].classList.add("active");
       }, 4000);
     })();
